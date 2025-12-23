@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -43,7 +44,7 @@
                                     <constraint firstAttribute="height" constant="29" id="YFj-2i-bdi"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" name="Center text"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Temp" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RCU-9l-QRi">
@@ -52,20 +53,40 @@
                                     <constraint firstAttribute="height" constant="84" id="0oV-z7-xeq"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="70"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" name="Center text"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="c2B-6n-0Pn">
+                                <rect key="frame" x="16" y="704" width="361" height="60"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="60" id="FS0-98-l5N"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Обновить">
+                                    <backgroundConfiguration key="background" cornerRadius="16">
+                                        <color key="backgroundColor" name="Button Background"/>
+                                    </backgroundConfiguration>
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="18"/>
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="didTapRefreshButton:" destination="kAx-gN-pjX" eventType="touchUpInside" id="MBQ-u9-ksh"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="5Hg-ic-9gK"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="RCU-9l-QRi" firstAttribute="top" secondItem="8Uz-mu-rJi" secondAttribute="bottom" constant="16" id="10V-df-OYt"/>
+                            <constraint firstItem="c2B-6n-0Pn" firstAttribute="leading" secondItem="5Hg-ic-9gK" secondAttribute="leading" constant="16" id="5Z1-be-njX"/>
                             <constraint firstItem="RCU-9l-QRi" firstAttribute="leading" secondItem="5Hg-ic-9gK" secondAttribute="leading" constant="20" id="BrB-EE-40C"/>
                             <constraint firstItem="eTb-qr-9g8" firstAttribute="centerX" secondItem="LJe-vx-xXe" secondAttribute="centerX" id="T0x-zg-WCL"/>
+                            <constraint firstItem="5Hg-ic-9gK" firstAttribute="trailing" secondItem="c2B-6n-0Pn" secondAttribute="trailing" constant="16" id="VaS-TO-2yX"/>
                             <constraint firstItem="RCU-9l-QRi" firstAttribute="top" secondItem="5Hg-ic-9gK" secondAttribute="top" constant="150" id="dBb-Q3-DP0"/>
                             <constraint firstItem="8Uz-mu-rJi" firstAttribute="top" secondItem="5Hg-ic-9gK" secondAttribute="top" constant="105" id="dmM-9U-P37"/>
                             <constraint firstItem="RCU-9l-QRi" firstAttribute="top" secondItem="8Uz-mu-rJi" secondAttribute="bottom" constant="16" id="jnC-aZ-OmT"/>
                             <constraint firstItem="5Hg-ic-9gK" firstAttribute="trailing" secondItem="RCU-9l-QRi" secondAttribute="trailing" constant="20" id="mtT-Le-uf0"/>
+                            <constraint firstItem="5Hg-ic-9gK" firstAttribute="bottom" secondItem="c2B-6n-0Pn" secondAttribute="bottom" constant="20" id="tGP-EG-feI"/>
                             <constraint firstItem="8Uz-mu-rJi" firstAttribute="leading" secondItem="5Hg-ic-9gK" secondAttribute="leading" constant="20" id="v4s-LB-TMv"/>
                             <constraint firstItem="eTb-qr-9g8" firstAttribute="top" secondItem="LJe-vx-xXe" secondAttribute="top" constant="80" id="w5L-Rm-mZ5"/>
                             <constraint firstItem="5Hg-ic-9gK" firstAttribute="trailing" secondItem="8Uz-mu-rJi" secondAttribute="trailing" constant="20" id="ztc-V6-dFs"/>
@@ -80,9 +101,51 @@
             </objects>
             <point key="canvasLocation" x="464.8854961832061" y="35.91549295774648"/>
         </scene>
+        <!--Process View Controller-->
+        <scene sceneID="Q3H-Fb-6Sz">
+            <objects>
+                <viewController storyboardIdentifier="ProcessViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="EpC-4M-yMC" customClass="ProcessViewController" customModule="WeatherApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="F3M-8d-Aut">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="V0K-Y0-ab9">
+                                <rect key="frame" x="178" y="407.66666666666669" width="37" height="37"/>
+                            </activityIndicatorView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Message" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aKU-nk-wk3">
+                                <rect key="frame" x="16" y="454.66666666666669" width="361" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="1O4-Fs-OAR"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="1O4-Fs-OAR" firstAttribute="trailing" secondItem="aKU-nk-wk3" secondAttribute="trailing" constant="16" id="Ovc-9D-pnB"/>
+                            <constraint firstItem="aKU-nk-wk3" firstAttribute="leading" secondItem="1O4-Fs-OAR" secondAttribute="leading" constant="16" id="TW9-uJ-Up8"/>
+                            <constraint firstItem="V0K-Y0-ab9" firstAttribute="centerY" secondItem="F3M-8d-Aut" secondAttribute="centerY" id="U0c-Gu-LsU"/>
+                            <constraint firstItem="V0K-Y0-ab9" firstAttribute="centerX" secondItem="F3M-8d-Aut" secondAttribute="centerX" id="VAo-Qs-V0M"/>
+                            <constraint firstItem="aKU-nk-wk3" firstAttribute="top" secondItem="V0K-Y0-ab9" secondAttribute="bottom" constant="10" id="lvP-Gi-AWF"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="messageLabel" destination="aKU-nk-wk3" id="zEZ-Qw-o79"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iDc-OX-Ql1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1202.2900763358778" y="35.91549295774648"/>
+        </scene>
     </scenes>
     <resources>
         <image name="Weather" width="124" height="110"/>
+        <namedColor name="Button Background">
+            <color red="0.14509803921568626" green="0.38823529411764707" blue="0.92156862745098034" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Center text">
+            <color red="0.17254901960784313" green="0.17254901960784313" blue="0.17254901960784313" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

@@ -27,4 +27,10 @@ class WeatherViewController : UIViewController {
     }
     
     @IBOutlet private var temperatureLabel: UILabel!
+    
+    @IBAction func didTapRefreshButton(_ sender: Any) {
+        self.didRequestRefresh?()
+    }
+    
+    var didRequestRefresh: (() -> Void)?
 }
