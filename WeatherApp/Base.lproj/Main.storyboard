@@ -1,24 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="xq8-aP-5aM">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
-        <scene sceneID="tne-QT-ifu">
+        <!--Navigation Controller-->
+        <scene sceneID="abT-0D-tCo">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+                <navigationController id="xq8-aP-5aM" customClass="NavigationController" customModule="WeatherApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bC3-L3-ofP">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mcj-Pg-Ulm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="-285" y="36"/>
+        </scene>
+        <!--Weather View Controller-->
+        <scene sceneID="pzF-h2-ZVk">
+            <objects>
+                <viewController storyboardIdentifier="WeatherViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="kAx-gN-pjX" customClass="WeatherViewController" customModule="WeatherApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="LJe-vx-xXe">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" image="Weather" translatesAutoresizingMaskIntoConstraints="NO" id="eTb-qr-9g8">
+                                <rect key="frame" x="134.66666666666666" y="81" width="123.99999999999997" height="110"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="110" id="4Yx-fc-YL5"/>
+                                    <constraint firstAttribute="width" constant="124" id="RBw-Fl-b8f"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Location" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8Uz-mu-rJi">
+                                <rect key="frame" x="20" y="223" width="353" height="29"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="29" id="YFj-2i-bdi"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Temp" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RCU-9l-QRi">
+                                <rect key="frame" x="20" y="268" width="353" height="84"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="84" id="0oV-z7-xeq"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="70"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="5Hg-ic-9gK"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="RCU-9l-QRi" firstAttribute="top" secondItem="8Uz-mu-rJi" secondAttribute="bottom" constant="16" id="10V-df-OYt"/>
+                            <constraint firstItem="RCU-9l-QRi" firstAttribute="leading" secondItem="5Hg-ic-9gK" secondAttribute="leading" constant="20" id="BrB-EE-40C"/>
+                            <constraint firstItem="eTb-qr-9g8" firstAttribute="centerX" secondItem="LJe-vx-xXe" secondAttribute="centerX" id="T0x-zg-WCL"/>
+                            <constraint firstItem="RCU-9l-QRi" firstAttribute="top" secondItem="5Hg-ic-9gK" secondAttribute="top" constant="150" id="dBb-Q3-DP0"/>
+                            <constraint firstItem="8Uz-mu-rJi" firstAttribute="top" secondItem="5Hg-ic-9gK" secondAttribute="top" constant="105" id="dmM-9U-P37"/>
+                            <constraint firstItem="RCU-9l-QRi" firstAttribute="top" secondItem="8Uz-mu-rJi" secondAttribute="bottom" constant="16" id="jnC-aZ-OmT"/>
+                            <constraint firstItem="5Hg-ic-9gK" firstAttribute="trailing" secondItem="RCU-9l-QRi" secondAttribute="trailing" constant="20" id="mtT-Le-uf0"/>
+                            <constraint firstItem="8Uz-mu-rJi" firstAttribute="leading" secondItem="5Hg-ic-9gK" secondAttribute="leading" constant="20" id="v4s-LB-TMv"/>
+                            <constraint firstItem="eTb-qr-9g8" firstAttribute="top" secondItem="LJe-vx-xXe" secondAttribute="top" constant="80" id="w5L-Rm-mZ5"/>
+                            <constraint firstItem="5Hg-ic-9gK" firstAttribute="trailing" secondItem="8Uz-mu-rJi" secondAttribute="trailing" constant="20" id="ztc-V6-dFs"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="locationLabel" destination="8Uz-mu-rJi" id="DV1-yB-uhd"/>
+                        <outlet property="temperatureLabel" destination="RCU-9l-QRi" id="dUw-JU-nbg"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="a9N-SF-7mz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="464.8854961832061" y="35.91549295774648"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="Weather" width="124" height="110"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>
