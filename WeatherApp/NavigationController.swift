@@ -17,7 +17,7 @@ class NavigationController : UINavigationController {
 //            print("Did request refresh")
 //        }
         
-        self.showProcessScreen(withMessage: "Hello!")
+        self.showProcessScreen(withMessage: "Hello! MAN it is new changes")
     }
     
     func showWeather(withTemperature temperature: Int, forLocation location: String, onRequestedRefresh: @escaping () -> Void) {
